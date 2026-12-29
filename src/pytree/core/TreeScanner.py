@@ -325,10 +325,12 @@ class TreeScanner:
         # updating progress tracker attributes
         self.progress_tracker.files_num = files_num
 
-        # resetting progress tracker attributes
+        # resetting progress and totals for the current folder
         self.progress_tracker.current_file = 0
         self.current_folder_size = 0
         self.current_items_count = 0
+        self.current_folder_loc = 0
+        self.current_folder_com = 0
 
         # iterating over current files
         for file_name in files:
