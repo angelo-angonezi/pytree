@@ -328,6 +328,14 @@ def test_get_tree_dict_matches_small_tree_totals_and_excludes_cache(small_tree, 
     assert scanner.total_loc == expected['total_loc']
     assert scanner.total_com == expected['total_com']
 
+    # only sub1 contains a Python file, so its lines should reach the root once
+    assert tree_dict[expected['sub1']]['loc'] == expected['file_a_loc']
+    assert tree_dict[expected['sub1']]['com'] == expected['file_a_com']
+    assert tree_dict[expected['sub2']]['loc'] == 0
+    assert tree_dict[expected['sub2']]['com'] == 0
+    assert tree_dict[root]['loc'] == expected['total_loc']
+    assert tree_dict[root]['com'] == expected['total_com']
+
     # asserting cache folder and its contents are excluded from tree dict
     assert expected['cache_folder'] not in tree_dict
 
